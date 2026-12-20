@@ -4,6 +4,7 @@ pipeline {
     environment {
         IMAGE_NAME = "fraud-detection-mlops"
         IMAGE_TAG  = "latest"
+        PATH       = "C:/Program Files/Docker/Docker/resources/bin;${env.PATH}"
     }
 
     stages {
