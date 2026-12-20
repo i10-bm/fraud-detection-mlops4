@@ -21,9 +21,9 @@ pipeline {
                     if (-Not (Test-Path "venv")) {
                         python -m venv venv
                     }
-                    .\venv\Scripts\Activate.ps1
+                    ./venv/Scripts/Activate.ps1
                     pip install -r requirements.txt
-                    python model\train.py
+                    python model/train.py
                     python -m pytest -v
                 '''
             }
