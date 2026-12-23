@@ -58,7 +58,7 @@ Wait-Port 8002 'API'; Wait-Port 9091 'Prometheus'; Wait-Port 3001 'Grafana'; Wai
 
 Write-Host ''
 Write-Host 'All running!' -ForegroundColor Green
-Write-Host 'Grafana login: admin / admin'
+Write-Host 'Grafana opens without a login (http://localhost:3001)'
 'http://localhost:8080/job/fraud-detection-mlops4/',
 'http://localhost:8002/docs',
 'http://localhost:8002/metrics',

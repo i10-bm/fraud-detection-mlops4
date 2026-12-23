@@ -188,6 +188,15 @@ resource "kubernetes_deployment" "grafana" {
             name  = "GF_SECURITY_ADMIN_PASSWORD"
             value = "admin"
           }
+          # Local demo: open Grafana without a login (admin/admin still works)
+          env {
+            name  = "GF_AUTH_ANONYMOUS_ENABLED"
+            value = "true"
+          }
+          env {
+            name  = "GF_AUTH_ANONYMOUS_ORG_ROLE"
+            value = "Admin"
+          }
           env {
             name  = "GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH"
             value = "/var/lib/grafana/dashboards/fraud-detection.json"
