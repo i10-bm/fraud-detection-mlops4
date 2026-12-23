@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 mlruns/
 mlflow.db
+
+# Terraform local files
+terraform/.terraform/
+*.tfstate
+*.tfstate.backup

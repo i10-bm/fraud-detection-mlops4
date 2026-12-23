@@ -76,8 +76,13 @@ def train():
         mlflow.log_metric("recall", rec)
         mlflow.log_metric("f1_score", f1)
 
-        # Log model to MLflow Registry
-        mlflow.sklearn.log_model(model, name="model", skops_trusted_types=["sklearn.tree._tree.Tree"])
+        # Log model to MLflow and register a new version in the Model Registry
+        mlflow.sklearn.log_model(
+            model,
+            name="model",
+            skops_trusted_types=["sklearn.tree._tree.Tree"],
+            registered_model_name="fraud-detection-rf",
+        )
 
         # Save local copy for FastAPI serving
         model_path = "model/fraud_model.pkl"
