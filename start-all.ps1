@@ -60,6 +60,7 @@ Write-Host ''
 Write-Host 'All running!' -ForegroundColor Green
 Write-Host 'Grafana opens without a login (http://localhost:3001)'
 'http://localhost:8080/job/fraud-detection-mlops4/',
+'http://localhost:8002/health',
 'http://localhost:8002/docs',
 'http://localhost:8002/metrics',
 'http://localhost:9091/targets',
