@@ -45,9 +45,13 @@ if (-not (& $k -n $ns get deploy grafana 2>$null)) {
 if (-not (Test-Port 8080)) { Start-Window 'Jenkins :8080' 'java -jar C:\Jenkins\jenkins.war' }
 
 # 4. Port-forwards from Kubernetes to this laptop
-if (-not (Test-Port 8002)) { Start-Window 'API :8002'        "& '$k' port-forward svc/fraud-detection-service 8002:80" }
-if (-not (Test-Port 9091)) { Start-Window 'Prometheus :9091' "& '$k' -n $ns port-forward svc/prometheus 9091:9090" }
-if (-not (Test-Port 3001)) { Start-Window 'Grafana :3001'    "& '$k' -n $ns port-forward svc/grafana 3001:3000" }
+#    Each window reconnects by itself if a pod restarts and the forward drops.
+function Start-Forward($title, $kargs) {
+    Start-Window $title "while (`$true) { & '$k' $kargs;Write-Host 'Forward dropped, reconnecting...'; Start-Sleep 3 }"
+}
+if (-not (Test-Port 8002)) { Start-Forward 'API :8002'        'port-forward svc/fraud-detection-service 8002:80' }
+if (-not (Test-Port 9091)) { Start-Forward 'Prometheus :9091' "-n $ns port-forward svc/prometheus 9091:9090" }
+if (-not (Test-Port 3001)) { Start-Forward 'Grafana :3001'    "-n $ns port-forward svc/grafana 3001:3000" }
 
 # 5. MLflow UI
 if (-not (Test-Port 5600)) {
